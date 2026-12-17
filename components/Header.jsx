@@ -1,36 +1,84 @@
 'use client'
 
-import React from 'react';
-import { useState } from 'react';
+import Link from 'next/link'
+import Image from 'next/image'
+import { usePathname } from 'next/navigation'
+import { SITE } from '@/data/profile'
 
-const Header = () => {
-    return (
-        <header className="flex justify-between items-start pt-10 pb-4 px-8 border-green border-b border-dashed text-gray-t">
-            <div className='pb-6'>
-                <h1 className="text-7xl font-bold text-green blur-[0.75px]" style={{ fontFamily: 'Modeseven' }}>QUERTY
-                    <div className="inline-block pl-4">
-                        <span className="cursor-blink bg-green h-[3.25rem] w-[2rem] block ml-[0.25rem]"></span>
-                    </div>
-                </h1>
-                <nav className="mt-4 text-xl">
-                    <span>[</span>
-                    <a href="/" className="ml-4 mr-4 hover:blur-xs hover:text-green tracking-widest">Home</a>
-                    <span>||</span>
-                    <a href="/projects" className="ml-4 mr-4 hover:blur-xs hover:text-green tracking-widest">Projects</a>
-                    <span>||</span>
-                    <a href="/career" className="ml-4 mr-4 hover:blur-xs hover:text-green tracking-widest">Career</a>
-                    <span>]</span>
-                </nav>
-            </div>
-            {/* <div className="flex items-center space-x-3 font-bold mt-2">
-            <div className="flex items-center space-x-3 font-bold mt-2">
-                <a href="/fr" className="text-2xl">FR</a>
-                <p className='text-lg'>||</p>
-                <a href="/en" className="text-2xl">EN</a>
-            </div>
-            } */}
-      </header>
-    )
+const NAV = [
+  { href: '/', label: 'Home' },
+  { href: '/writing', label: 'Writing' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/career', label: 'Experience' },
+]
+
+function isActive(pathname, href) {
+  if (href === '/') return pathname === '/'
+  return pathname === href || pathname.startsWith(`${href}/`)
 }
 
-export default Header;
+export default function Header() {
+  const pathname = usePathname() || '/'
+
+  return (
+    <header className="mx-auto grid max-w-page grid-cols-[1fr_auto] items-center gap-x-1 gap-y-3 border-b border-line pb-2.5 text-[13px] sm:flex sm:justify-between sm:gap-3.5 sm:pb-[18px]">
+      <Link
+        href="/"
+        className="flex items-center gap-[9px] text-[19px] font-bold tracking-[-0.7px] text-ink hover:text-accent"
+      >
+        <Image
+          src={SITE.logo}
+          alt="Querty logo"
+          width={38}
+          height={38}
+          priority
+          className="h-[38px] w-[38px] shrink-0 rounded-full border border-[#d6d3cb] object-cover"
+        />
+        {SITE.domain}
+      </Link>
+
+      <nav
+        aria-label="Main"
+        className="col-span-2 row-start-2 flex items-center justify-between gap-1.5 sm:col-span-1 sm:row-start-auto sm:justify-start sm:gap-[18px]"
+      >
+        {NAV.map(({ href, label }) => {
+          const active = isActive(pathname, href)
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active ? 'page' : undefined}
+              className={`border-b-2 py-1.5 transition-colors hover:text-accent ${
+                active ? 'border-accent font-semibold text-accent' : 'border-transparent text-ink'
+              }`}
+            >
+              {label}
+            </Link>
+          )
+        })}
+      </nav>
+
+      <div className="flex items-center gap-3 text-xs text-muted">
+        <a
+          href={SITE.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline-offset-4 hover:text-accent hover:underline"
+        >
+          GitHub
+        </a>
+        <a
+          href={SITE.links.x}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline-offset-4 hover:text-accent hover:underline"
+        >
+          X
+        </a>
+        <a href={SITE.links.email} className="underline-offset-4 hover:text-accent hover:underline">
+          Email
+        </a>
+      </div>
+    </header>
+  )
+}

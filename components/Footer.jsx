@@ -1,18 +1,25 @@
-import React from 'react';
+import Link from 'next/link'
+import { SITE } from '@/data/profile'
 
-const Footer = () => {
-    return (
-        <footer className="bg-bgblack text-lg flex items-center justify-between py-4 px-8 md:flex sticky top-[100vh]">
-            <div className="max-w-screen-md mx-auto flex justify-between w-full tracking-wider">
-            <p>Copyright 2023 //{'>>'} Querty</p>
-                <div className="flex space-x-4">
-                    <p>Find me on </p>
-                    <a href="https://twitter.com/quertyeth" target="_blank"><img src="twitter.svg" alt="Twitter" className="h-8 w-auto" /></a>
-                    <a href="mailto:quuertyy@protonmail.com" target="_blank"><img src="mail.svg" alt="Contact" className="h-8 w-auto" /></a>
-                </div>
-            </div>
-        </footer>
-    )
+const linkClass = 'underline-offset-4 hover:text-accent hover:underline'
+
+export default function Footer() {
+  return (
+    <footer className="mx-auto mt-16 flex max-w-page flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+      <Link href="/" className="font-semibold text-ink hover:text-accent">
+        {SITE.domain}
+      </Link>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          GitHub
+        </a>
+        <a href={SITE.links.x} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          X
+        </a>
+        <a href={SITE.links.email} className={`font-mono ${linkClass}`}>
+          {SITE.links.emailDisplay}
+        </a>
+      </div>
+    </footer>
+  )
 }
-
-export default Footer;

@@ -2,50 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
-
-@font-face {
-  font-family: 'Modeseven';
-  src: url('../public/Modeseven.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
+html {
+  background-color: #fafaf7;
 }
 
 body {
-  color: #d0d3d2;
-  background-color: #1e1e1e;
+  background-color: #fafaf7;
+  color: #171715;
   min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
 }
 
-body > div {
-  margin-left: auto;
-  margin-right: auto;
-  display: flex;
-  flex-direction: column;
-  max-width: 48rem;
+h1,
+h2,
+h3 {
+  text-wrap: pretty;
 }
 
-@keyframes blink {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
+:focus-visible {
+  outline: 2px solid #166534;
+  outline-offset: 3px;
 }
 
-.cursor-blink {
-  animation: blink 1s step-end infinite;
+::selection {
+  background: #dcfce7;
+  color: #171715;
+}
+
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
 }
